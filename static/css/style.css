@@ -1,5 +1,5 @@
 /* =========================================================
-   CloudCapture – Aurora Glass UI (FINAL)
+   CloudCapture – Aurora Glass UI (UPDATED)
    Violet • Teal • Pearl White
    ========================================================= */
 
@@ -7,32 +7,33 @@
 :root {
     --aurora-violet: #7c3aed;
     --aurora-violet-light: #c4b5fd;
-    --aurora-teal: #2dd4bf;
+    --aurora-teal: #14b8a6; /* Slightly richer teal */
     --aurora-teal-soft: #99f6e4;
 
     --text-dark: #1f2937;
     --text-muted: #6b7280;
 
-    --glass-bg: rgba(255, 255, 255, 0.88);
-    --glass-border: rgba(124, 58, 237, 0.25);
+    --glass-bg: rgba(255, 255, 255, 0.90); /* a bit more opaque */
+    --glass-border: rgba(124, 58, 237, 0.30);
 
     --bg-gradient:
-        radial-gradient(at 10% 10%, rgba(124, 58, 237, 0.18), transparent 45%),
-        radial-gradient(at 90% 15%, rgba(45, 212, 191, 0.18), transparent 45%),
-        radial-gradient(at 80% 85%, rgba(196, 181, 253, 0.22), transparent 50%),
-        radial-gradient(at 20% 80%, rgba(153, 246, 228, 0.25), transparent 50%);
+        radial-gradient(at 10% 10%, rgba(124, 58, 237, 0.22), transparent 45%),
+        radial-gradient(at 90% 15%, rgba(20, 184, 166, 0.20), transparent 45%),
+        radial-gradient(at 80% 85%, rgba(196, 181, 253, 0.26), transparent 50%),
+        radial-gradient(at 20% 80%, rgba(153, 246, 228, 0.30), transparent 50%);
 }
 
 /* =========================================================
    GLOBAL BODY
    ========================================================= */
 body {
-    background-color: #fdfcff;
+    background-color: #fefeff; /* almost pure white */
     background-image: var(--bg-gradient);
     background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
     color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* =========================================================
@@ -45,6 +46,8 @@ body::after {
     font-weight: 900;
     z-index: -1;
     opacity: 0.06;
+    user-select: none;
+    pointer-events: none;
 }
 
 body::before {
@@ -68,16 +71,16 @@ body::after {
    ========================================================= */
 .auth-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
     border: 1px solid var(--glass-border);
-    border-radius: 26px;
-    box-shadow: 0 25px 55px rgba(124, 58, 237, 0.25);
+    border-radius: 28px;
+    box-shadow: 0 28px 65px rgba(124, 58, 237, 0.3);
 
     max-width: 420px;
     width: 100%;
     margin: 0 auto;
-    padding: 2.8rem 2.4rem;
+    padding: 3rem 2.8rem;
     box-sizing: border-box;
     overflow: hidden;
 }
@@ -86,11 +89,11 @@ body::after {
 .auth-card h1,
 .auth-card .brand-title {
     font-family: 'Syne', sans-serif;
-    font-size: 2.3rem;
-    font-weight: 800;
+    font-size: 2.6rem;
+    font-weight: 900;
     text-align: center;
-    margin-bottom: 1.8rem;
-    letter-spacing: 0.6px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.7px;
     color: var(--aurora-violet);
     word-break: break-word;
 }
@@ -98,16 +101,18 @@ body::after {
 /* ---------- INPUTS ---------- */
 .auth-card input,
 .auth-card select {
-    border-radius: 14px;
-    font-size: 0.95rem;
-    padding: 0.6rem 0.9rem;
-    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 16px;
+    font-size: 1rem;
+    padding: 0.7rem 1.1rem;
+    border: 1.5px solid rgba(0, 0, 0, 0.10);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .auth-card input:focus,
 .auth-card select:focus {
     border-color: var(--aurora-violet);
-    box-shadow: 0 0 0 0.15rem rgba(124, 58, 237, 0.25);
+    box-shadow: 0 0 10px 0 var(--aurora-violet-light);
+    outline: none;
 }
 
 /* =========================================================
@@ -115,12 +120,12 @@ body::after {
    ========================================================= */
 @media (max-width: 480px) {
     .auth-card {
-        padding: 2.1rem 1.6rem;
+        padding: 2.5rem 2rem;
     }
 
     .auth-card h1,
     .auth-card .brand-title {
-        font-size: 1.95rem;
+        font-size: 2.1rem;
     }
 }
 
@@ -130,18 +135,18 @@ body::after {
 .card,
 .post-card {
     background: var(--glass-bg);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
     border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    box-shadow: 0 18px 40px rgba(124, 58, 237, 0.18);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    border-radius: 26px;
+    box-shadow: 0 22px 50px rgba(124, 58, 237, 0.20);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .card:hover,
 .post-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 28px 60px rgba(124, 58, 237, 0.35);
+    transform: translateY(-6px);
+    box-shadow: 0 32px 70px rgba(124, 58, 237, 0.42);
 }
 
 /* =========================================================
@@ -150,26 +155,28 @@ body::after {
 .btn-primary {
     background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-teal));
     border: none;
-    border-radius: 18px;
-    padding: 0.65rem 1.6rem;
-    font-weight: 600;
+    border-radius: 20px;
+    padding: 0.75rem 1.8rem;
+    font-weight: 700;
     color: #fff;
-    box-shadow: 0 12px 26px rgba(124, 58, 237, 0.45);
-    transition: all 0.3s ease;
+    box-shadow: 0 14px 32px rgba(124, 58, 237, 0.55);
+    transition: all 0.35s ease;
+    cursor: pointer;
+    user-select: none;
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 36px rgba(124, 58, 237, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 22px 48px rgba(124, 58, 237, 0.7);
 }
 
 /* =========================================================
    NAVBAR
    ========================================================= */
 .navbar {
-    background: rgba(255, 255, 255, 0.82);
-    backdrop-filter: blur(22px);
-    border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(25px);
+    border-bottom: 1.5px solid rgba(124, 58, 237, 0.3);
 }
 
 /* =========================================================
@@ -178,7 +185,8 @@ body::after {
 a {
     color: var(--aurora-violet);
     text-decoration: none;
-    font-weight: 500;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
 a:hover {
@@ -193,5 +201,5 @@ a:hover {
 }
 
 .shadow-soft {
-    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
 }
