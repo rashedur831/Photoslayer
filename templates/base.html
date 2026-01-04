@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhotosLayer – AI Photography Vault</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- 🌟 UNIQUE PREMIUM FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- GLOBAL FONT & UI POLISH -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fff;
+            letter-spacing: 0.2px;
+        }
+
+        /* Brand */
+        .navbar-brand {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #ec4899 !important;
+            letter-spacing: 1px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #ffffff;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Inputs & buttons */
+        input, select, button {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        input::placeholder {
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* Avatar */
+        .nav-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ec4899;
+        }
+
+        /* Dropdown */
+        .dropdown-menu {
+            border-radius: 18px;
+            padding: 10px;
+            font-size: 0.92rem;
+        }
+
+        .dropdown-item {
+            font-weight: 500;
+            border-radius: 12px;
+        }
+
+        .dropdown-item:hover {
+            background: #fdf2f8;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand fixed-top shadow-sm">
+    <div class="container" style="max-width: 980px;">
+
+        <a class="navbar-brand" href="{{ url_for('home') }}">
+            PhotosLayer
+        </a>
+
+        <div class="d-flex align-items-center gap-3">
+
+            {% if current_user.is_authenticated %}
+
+                <!-- Search -->
+                <form action="{{ url_for('feed') }}" method="get" class="d-none d-md-block">
+                    <div class="input-group bg-light rounded-pill px-2">
+                        <span class="input-group-text bg-transparent border-0">
+                            <i class="fas fa-search text-muted small"></i>
+                        </span>
+                        <input type="search"
+                               name="q"
+                               class="form-control bg-transparent border-0 shadow-none"
+                               placeholder="Search your cloud…">
+                    </div>
+                </form>
+
+                <!-- Feed -->
+                <a href="{{ url_for('feed') }}" class="nav-link">
+                    <i class="fas fa-cloud fs-5 text-pink"></i>
+                </a>
+
+                {% if current_user.role == 'creator' %}
+                <a href="{{ url_for('creator_dashboard') }}" class="nav-link">
+                    <i class="fas fa-cloud-upload-alt fs-5 text-pink"></i>
+                </a>
+                {% endif %}
+
+                <!-- Profile -->
+                <div class="dropdown">
+                    <a href="#" data-bs-toggle="dropdown" class="nav-link p-0">
+                        {% if current_user.avatar %}
+                            <img src="{{ current_user.avatar if current_user.avatar.startswith('http') else url_for('static', filename='uploads/' + current_user.avatar) }}" class="nav-avatar">
+                        {% else %}
+                            <i class="fas fa-user-circle fs-3 text-pink"></i>
+                        {% endif %}
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-3">
+                        <li>
+                            <a class="dropdown-item fw-semibold" href="{{ url_for('profile', username=current_user.username) }}">
+                                My Vault
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{{ url_for('edit_profile') }}">
+                                Settings
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item text-danger fw-semibold" href="{{ url_for('logout') }}">
+                                Log Out
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}"
+                   class="btn btn-primary btn-sm rounded-pill px-4 fw-semibold shadow-sm">
+                    Log In
+                </a>
+
+                <a href="{{ url_for('register') }}"
+                   class="ms-3 small fw-semibold text-decoration-none"
+                   style="color:#ec4899;">
+                    Join Cloud
+                </a>
+
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container" style="max-width: 980px; margin-top: 115px; padding-bottom: 50px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show small border-0 shadow-sm">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

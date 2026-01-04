@@ -1,0 +1,197 @@
+/* =========================================================
+   CloudCapture – Aurora Glass UI (FINAL)
+   Violet • Teal • Pearl White
+   ========================================================= */
+
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+    --aurora-violet: #7c3aed;
+    --aurora-violet-light: #c4b5fd;
+    --aurora-teal: #2dd4bf;
+    --aurora-teal-soft: #99f6e4;
+
+    --text-dark: #1f2937;
+    --text-muted: #6b7280;
+
+    --glass-bg: rgba(255, 255, 255, 0.88);
+    --glass-border: rgba(124, 58, 237, 0.25);
+
+    --bg-gradient:
+        radial-gradient(at 10% 10%, rgba(124, 58, 237, 0.18), transparent 45%),
+        radial-gradient(at 90% 15%, rgba(45, 212, 191, 0.18), transparent 45%),
+        radial-gradient(at 80% 85%, rgba(196, 181, 253, 0.22), transparent 50%),
+        radial-gradient(at 20% 80%, rgba(153, 246, 228, 0.25), transparent 50%);
+}
+
+/* =========================================================
+   GLOBAL BODY
+   ========================================================= */
+body {
+    background-color: #fdfcff;
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-dark);
+}
+
+/* =========================================================
+   FLOATING BACKGROUND ICONS
+   ========================================================= */
+body::before,
+body::after {
+    position: fixed;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    z-index: -1;
+    opacity: 0.06;
+}
+
+body::before {
+    content: "\f0c2"; /* cloud */
+    font-size: 13rem;
+    top: 8%;
+    left: 3%;
+    color: var(--aurora-violet);
+}
+
+body::after {
+    content: "\f030"; /* camera */
+    font-size: 16rem;
+    bottom: 8%;
+    right: 3%;
+    color: var(--aurora-teal);
+}
+
+/* =========================================================
+   AUTH / LOGIN CARD (SIZE + OVERFLOW FIXED)
+   ========================================================= */
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 26px;
+    box-shadow: 0 25px 55px rgba(124, 58, 237, 0.25);
+
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.8rem 2.4rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ---------- LOGIN TITLE ---------- */
+.auth-card h1,
+.auth-card .brand-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 1.8rem;
+    letter-spacing: 0.6px;
+    color: var(--aurora-violet);
+    word-break: break-word;
+}
+
+/* ---------- INPUTS ---------- */
+.auth-card input,
+.auth-card select {
+    border-radius: 14px;
+    font-size: 0.95rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+    border-color: var(--aurora-violet);
+    box-shadow: 0 0 0 0.15rem rgba(124, 58, 237, 0.25);
+}
+
+/* =========================================================
+   MOBILE REFINEMENT
+   ========================================================= */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2.1rem 1.6rem;
+    }
+
+    .auth-card h1,
+    .auth-card .brand-title {
+        font-size: 1.95rem;
+    }
+}
+
+/* =========================================================
+   GLASS CARDS (POSTS / DASHBOARDS)
+   ========================================================= */
+.card,
+.post-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(124, 58, 237, 0.18);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover,
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 60px rgba(124, 58, 237, 0.35);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn-primary {
+    background: linear-gradient(135deg, var(--aurora-violet), var(--aurora-teal));
+    border: none;
+    border-radius: 18px;
+    padding: 0.65rem 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 12px 26px rgba(124, 58, 237, 0.45);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(124, 58, 237, 0.6);
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.navbar {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(22px);
+    border-bottom: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+a {
+    color: var(--aurora-violet);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #6d28d9;
+}
+
+/* =========================================================
+   SMALL UTILITIES
+   ========================================================= */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.shadow-soft {
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
